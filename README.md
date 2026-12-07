@@ -4,9 +4,26 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.2.0 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.1 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
+
+---
+
+## 🆕 What's New in v1.4.1
+
+- **Rolling Past 7 Days in Today's Activity:** Switched the 7-day strip in `Today` from a fixed calendar week to a rolling past-7-day window, with cross-week Apple Calendar event support.
+- **Full Hit-Target Fix Across All Controls:** Expanded clickable hit areas to cover the entire button/tab surface on Weekly Plan tabs, Timer mode tabs, Task Board view switches, Preferences tabs & theme pickers, Quick Notes Edit/Preview toggle, and Onboarding pills.
+- **Reflection Context & UI Polish:** Stripped leaked internal field labels (`task_title:`) from on-device AI reflection context, added zero-category list guards, trimmed excess bottom padding in Weekly History, and refined Simplified Chinese copy.
+- **Onboarding Quick Add Demo:** Added checkable subtasks and an English typing animation to the Quick Add Welcome Tour scene, triggered manually via **Create**.
+
+### Previous: v1.4.0
+
+- **Psychology-Driven On-Device AI Reflections:** Rebuilt daily and weekly reflection prompts for Apple's ~20B on-device model around process-focused recognition, self-compassion under high-friction/meeting-heavy weeks, and small, routine-anchored next steps—while removing dry corporate-audit phrasing, chart recaps, and raw metadata leakage (`[category]`, `YYYY-MM-DD`).
+- **Native Chinese Reflection Voice:** Dedicated Simplified Chinese reflection prompts that keep task titles and custom categories (such as `coding`) verbatim while reading like a calm, natural thinking partner.
+- **Full Bilingual UI (English & Simplified Chinese / 简体中文):** Choose your preferred language on **Page 1 of the Welcome Tour** (with live updates across all 9 pages) or switch anytime under **Preferences → Appearance**, covering menus, sheets, charts, notifications, Live Activity, Desktop Widget, and AI reflections.
+- **Auto-Growing Quick Notes with Native IME Support:** Upgraded Quick Notes to a native `NSTextView` with full Chinese input method (IME) stability and smooth vertical auto-expansion in both **Edit** and **Preview** modes up to 20,000 characters.
+- **History & UI Polish:** Fixed unrounded decimal minutes in archived Weekly history rows and Markdown exports, improved `Next` step legibility in reflection cards, and aligned checkboxes and sound controls in Preferences.
 
 ---
 
@@ -74,17 +91,18 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 ### Quick Notes
 
-- **Ruled-paper editor** with automatic local saving as you type ("Saved on this computer"), a live character counter, and room for up to 20,000 characters.
-- **Markdown preview.** Flip between **Edit** and **Preview** to see headings, bullet and numbered lists, quotes, code blocks, dividers, and inline formatting rendered. Task lists (`- [ ]`) can be ticked right in Preview.
+- **Auto-growing ruled-paper editor** with native macOS IME support, automatic local saving as you type ("Saved on this computer"), a live character counter, and smooth vertical expansion up to 20,000 characters.
+- **Markdown preview.** Flip between **Edit** and **Preview** to see headings, bullet and numbered lists, quotes, code blocks, dividers, and inline formatting rendered in full. Task lists (`- [ ]`) can be ticked right in Preview.
 
 ### Native Experience & Appearance
 
+- **Bilingual interface:** Full **English** and **Simplified Chinese (简体中文)** support—pick your language on page 1 of the Welcome Tour or switch anytime in **Preferences → Appearance** with instant live preview.
 - **Five built-in themes:** Classic, Slate, Mineral, Rose, and Lavender. Each follows macOS **Light and Dark** appearance automatically, and previews instantly in Preferences.
 - **High Contrast support.** Turn on Increase Contrast in System Settings and the palette adapts. Reduce Motion and Reduce Transparency are respected too.
 - **Accessibility.** VoiceOver labels across the timer, board, charts, and forms, with keyboard-friendly controls.
 - **Siri and Shortcuts.** Start focus, pause or resume, skip a break, end a round, hear today's summary, and add, list, or complete tasks.
 - **Backup and restore.** Export your whole desk to a JSON file (`⇧⌘E`) and restore it later (`⌘O`). Restoring merges with your current desk and saves a safety copy first.
-- **Welcome Tour.** A short interactive tour appears on first launch and can be replayed from the app menu or the footer.
+- **Welcome Tour.** A 9-page interactive tour (starting with language selection) appears on first launch and can be replayed from the app menu or the footer.
 
 #### Keyboard shortcuts
 
@@ -116,7 +134,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.2.0.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.1.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -164,4 +182,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.2.0), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.1), and what you were doing. Please leave out any personal data.
