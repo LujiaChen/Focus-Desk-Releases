@@ -4,13 +4,19 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.1 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.2 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.1
+## 🆕 What's New in v1.4.2
+
+- **Smarter 5-Band Kanban Ordering:** Updated default sorting in `To do` and `In progress` to five clear bands—**Due / Overdue → Today → Important (High priority) → Up Next (this week or within 7 days) → Later**—so high-priority tasks never sink below routine work scheduled later.
+- **Grounded Day Reflections:** Daily AI reflections now use pre-summed focus totals per task and remove boilerplate or timeline play-by-play phrasing for cleaner, more accurate summaries.
+- **High Contrast & Idle Audio Fix:** Implemented `highContrast` palette resolution across all five themes in Light and Dark modes, and avoided waking the chime audio engine while the timer is idle.
+
+### Previous: v1.4.1
 
 - **Rolling Past 7 Days in Today's Activity:** Switched the 7-day strip in `Today` from a fixed calendar week to a rolling past-7-day window, with cross-week Apple Calendar event support.
 - **Full Hit-Target Fix Across All Controls:** Expanded clickable hit areas to cover the entire button/tab surface on Weekly Plan tabs, Timer mode tabs, Task Board view switches, Preferences tabs & theme pickers, Quick Notes Edit/Preview toggle, and Onboarding pills.
@@ -58,7 +64,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 ### Task Board (My Tasks)
 
 - **Three-column Kanban board:** To do, In progress, and Done. Move cards forward with **Start task**, **Mark complete**, and **Reopen**.
-- **Drag to reorder within a column.** In To do and In progress, drag a card to place it exactly where you want. Pinned cards show a pin, and right-click → **Unpin** restores automatic order. By default, cards sort by planned day, then priority, then due date; Done shows newest completions first.
+- **Drag to reorder within a column.** In To do and In progress, drag a card to place it exactly where you want. Pinned cards show a pin, and right-click → **Unpin** restores automatic order. By default, To do and In progress sort into five bands—**Due / Overdue → Today → Important (High priority) → Up Next (this week or within 7 days) → Later**—so high-priority tasks stay visible instead of sinking below routine work, with ties broken by priority, this-week status, due date, planned date, and recency; Done shows newest completions first.
 - **Priorities, due dates, and planned dates.** Mark tasks High, Normal, or Low priority, set a due date (overdue items are highlighted), and plan tasks for a specific day.
 - **Estimated rounds.** Estimate 1 to 12 focus rounds per task and watch progress on the card (`1/3 rounds`, then `3/3 ✓`).
 - **Subtasks.** Add steps to a task and tick them off right on the card (`2/4 steps`).
@@ -71,7 +77,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 
 - **Natural-language Quick Add.** Type one or several tasks in plain **English or Chinese**, including dates, priority, category, round counts, "this week", and steps, and Focus Desk turns them into task cards with one-click Undo. It only fills in details you actually mention.
 - **Works with or without Apple Intelligence.** When Apple Intelligence is available, Quick Add uses Apple's on-device model. Otherwise a built-in parser handles common cues such as `#category`, `!high`, `@tomorrow`, `2 rounds`, and their Chinese equivalents.
-- **Local reflections.** Choose **Reflect on today** (in Today's Activity) or **Summarize this week** (in Weekly history) for a short, grounded summary of your sessions, notes, and completed tasks, plus your calendar when you've enabled it. Ask follow-up questions (it replies in the language you ask in), copy the result as Markdown, or add it to Quick Notes.
+- **Local reflections.** Choose **Reflect on today** (in Today's Activity) or **Summarize this week** (in Weekly history) for a short, grounded summary built from pre-summed task totals, round notes, and completed tasks, plus your calendar when you've enabled it. Ask follow-up questions (it replies in the language you ask in), copy the result as Markdown, or add it to Quick Notes.
 - **On-device only.** Reflections need Apple Intelligence turned on, on a Mac that supports it. If it isn't available, Focus Desk tells you why and everything else works as normal.
 
 ### Apple Calendar Integration
@@ -134,7 +140,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.1.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.2.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -182,4 +188,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.1), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.2), and what you were doing. Please leave out any personal data.
