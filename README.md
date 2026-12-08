@@ -16,20 +16,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 - **Grounded Day Reflections:** Daily AI reflections now use pre-summed focus totals per task and remove boilerplate or timeline play-by-play phrasing for cleaner, more accurate summaries.
 - **High Contrast & Idle Audio Fix:** Implemented `highContrast` palette resolution across all five themes in Light and Dark modes, and avoided waking the chime audio engine while the timer is idle.
 
-### Previous: v1.4.1
-
-- **Rolling Past 7 Days in Today's Activity:** Switched the 7-day strip in `Today` from a fixed calendar week to a rolling past-7-day window, with cross-week Apple Calendar event support.
-- **Full Hit-Target Fix Across All Controls:** Expanded clickable hit areas to cover the entire button/tab surface on Weekly Plan tabs, Timer mode tabs, Task Board view switches, Preferences tabs & theme pickers, Quick Notes Edit/Preview toggle, and Onboarding pills.
-- **Reflection Context & UI Polish:** Stripped leaked internal field labels (`task_title:`) from on-device AI reflection context, added zero-category list guards, trimmed excess bottom padding in Weekly History, and refined Simplified Chinese copy.
-- **Onboarding Quick Add Demo:** Added checkable subtasks and an English typing animation to the Quick Add Welcome Tour scene, triggered manually via **Create**.
-
-### Previous: v1.4.0
-
-- **Psychology-Driven On-Device AI Reflections:** Rebuilt daily and weekly reflection prompts for Apple's ~20B on-device model around process-focused recognition, self-compassion under high-friction/meeting-heavy weeks, and small, routine-anchored next steps—while removing dry corporate-audit phrasing, chart recaps, and raw metadata leakage (`[category]`, `YYYY-MM-DD`).
-- **Native Chinese Reflection Voice:** Dedicated Simplified Chinese reflection prompts that keep task titles and custom categories (such as `coding`) verbatim while reading like a calm, natural thinking partner.
-- **Full Bilingual UI (English & Simplified Chinese / 简体中文):** Choose your preferred language on **Page 1 of the Welcome Tour** (with live updates across all 9 pages) or switch anytime under **Preferences → Appearance**, covering menus, sheets, charts, notifications, Live Activity, Desktop Widget, and AI reflections.
-- **Auto-Growing Quick Notes with Native IME Support:** Upgraded Quick Notes to a native `NSTextView` with full Chinese input method (IME) stability and smooth vertical auto-expansion in both **Edit** and **Preview** modes up to 20,000 characters.
-- **History & UI Polish:** Fixed unrounded decimal minutes in archived Weekly history rows and Markdown exports, improved `Next` step legibility in reflection cards, and aligned checkboxes and sound controls in Preferences.
+> Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
 ---
 
