@@ -4,18 +4,18 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.3 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.4 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.3
+## 🆕 What's New in v1.4.4
 
-- **Complete JSON Backups:** Exported desk backups (`⇧⌘E`) now include a backward-compatible `deskExtensions` payload preserving subtasks, estimated focus rounds, custom categories and colors, pinned Kanban column order, theme/language/soundscape preferences, and calendar sync settings while keeping `local.json` v3 compatible.
-- **Rolling 7-Day Category Balance:** Current-week `Category balance` now compares the past 7 days against the prior 7 days (`Past 7d` vs `Prior 7d`) instead of a partial week against a full prior week.
-- **Localized Task Toasts & Calendar Fallback:** Fixed task, intention, and carry-forward toasts plus the open-focus calendar event title to follow the selected app language (`English` / `简体中文`).
-- **Kanban & Quick Notes Polish:** Short Kanban columns (`≤ 3` cards) size independently without stretching to match taller sibling columns, scrollable columns keep full bottom padding, and Quick Notes (`NotesNSTextView`) wraps cleanly without clipping the bottom line.
+- **Long-Horizon Storage & Yearly Session Archives:** `local.json` now automatically purges soft-deleted task and intention tombstones older than 90 days and cold-archives focus sessions older than 180 days (or beyond 8,000 retained entries) into `archives/sessions-YYYY.json`, preventing long-term growth from ever hitting the 2,500-task or 10,000-session limit.
+- **14-Day Rolling Daily Snapshots:** In addition to `local.json.bak`, `DeskStore` now keeps up to 14 dated daily snapshots in `backups/local-YYYY-MM-DD.json` so consecutive bad saves cannot overwrite your last healthy copy.
+- **Schema v4 Storage Migration:** Subtasks, estimated rounds, custom categories, hidden built-in categories, and pinned Kanban column order now live directly inside `local.json` (v4, with automatic one-time migration from `UserDefaults` and full backward read compatibility for v1–v3 files and backups).
+- **Unified Timer & Streak State Machine:** Consolidated focus streak, break resolution, reset, and expiry rules into a tested pure `TimerCycle` reducer in `FocusDeskCore`.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -128,7 +128,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.3.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.4.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -176,4 +176,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.3), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.4), and what you were doing. Please leave out any personal data.
