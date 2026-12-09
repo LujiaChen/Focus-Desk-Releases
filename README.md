@@ -4,17 +4,18 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.2 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.3 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.2
+## 🆕 What's New in v1.4.3
 
-- **Smarter 5-Band Kanban Ordering:** Updated default sorting in `To do` and `In progress` to five clear bands—**Due / Overdue → Today → Important (High priority) → Up Next (this week or within 7 days) → Later**—so high-priority tasks never sink below routine work scheduled later.
-- **Grounded Day Reflections:** Daily AI reflections now use pre-summed focus totals per task and remove boilerplate or timeline play-by-play phrasing for cleaner, more accurate summaries.
-- **High Contrast & Idle Audio Fix:** Implemented `highContrast` palette resolution across all five themes in Light and Dark modes, and avoided waking the chime audio engine while the timer is idle.
+- **Complete JSON Backups:** Exported desk backups (`⇧⌘E`) now include a backward-compatible `deskExtensions` payload preserving subtasks, estimated focus rounds, custom categories and colors, pinned Kanban column order, theme/language/soundscape preferences, and calendar sync settings while keeping `local.json` v3 compatible.
+- **Rolling 7-Day Category Balance:** Current-week `Category balance` now compares the past 7 days against the prior 7 days (`Past 7d` vs `Prior 7d`) instead of a partial week against a full prior week.
+- **Localized Task Toasts & Calendar Fallback:** Fixed task, intention, and carry-forward toasts plus the open-focus calendar event title to follow the selected app language (`English` / `简体中文`).
+- **Kanban & Quick Notes Polish:** Short Kanban columns (`≤ 3` cards) size independently without stretching to match taller sibling columns, scrollable columns keep full bottom padding, and Quick Notes (`NotesNSTextView`) wraps cleanly without clipping the bottom line.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -77,7 +78,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 ### Weekly History & Analytics
 
 - **Focus rhythm chart.** See your focus minutes by time of day: Night, Morning, Afternoon, and Evening.
-- **Category balance.** Compare any selected week against the week before, per category, including your custom ones.
+- **Category balance.** Compare the past 7 days against the prior 7 days (or any archived week against the week before), per category, including your custom ones.
 - **Week picker and archive.** Jump between This week, Last week, 2 weeks ago, and older archived weeks. Each shows completed items, focused minutes, and session count, with carry-forward and **Copy Markdown** for any week.
 - **Today's Activity.** Click a stat card on the Overview (`⇧⌘A`) to explore any day of the current week across **Time**, **Tasks**, and **Sessions**. Time counts rounds over 5 minutes; sessions are rounds over 15 minutes; pauses are always excluded.
 - **Editable session notes.** Add or edit a note ("What did you work on?") on any focus record, or delete a record with Undo.
@@ -94,7 +95,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 - **High Contrast support.** Turn on Increase Contrast in System Settings and the palette adapts. Reduce Motion and Reduce Transparency are respected too.
 - **Accessibility.** VoiceOver labels across the timer, board, charts, and forms, with keyboard-friendly controls.
 - **Siri and Shortcuts.** Start focus, pause or resume, skip a break, end a round, hear today's summary, and add, list, or complete tasks.
-- **Backup and restore.** Export your whole desk to a JSON file (`⇧⌘E`) and restore it later (`⌘O`). Restoring merges with your current desk and saves a safety copy first.
+- **Backup and restore.** Export your whole desk—including subtasks, estimated rounds, custom categories and colors, pinned column order, theme/language/soundscape preferences, and calendar sync settings—to a backward-compatible JSON file (`⇧⌘E`) and restore it later (`⌘O`). Restoring merges with your current desk and saves a safety copy first.
 - **Welcome Tour.** A 9-page interactive tour (starting with language selection) appears on first launch and can be replayed from the app menu or the footer.
 
 #### Keyboard shortcuts
@@ -127,7 +128,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.2.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.3.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -175,4 +176,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.2), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.3), and what you were doing. Please leave out any personal data.
