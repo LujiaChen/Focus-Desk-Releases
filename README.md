@@ -4,19 +4,22 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.6 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.7 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.6
+## 🆕 What's New in v1.4.7
 
-- **Restore from Daily Snapshots & Complete Archive Backups:** Exported JSON backups now include yearly archived focus sessions, the import limit has been raised from 1 MB to 25 MB, pre-restore safety copies are saved directly to disk (`backups/`), and **Preferences → Tasks & Data** adds a **Restore daily snapshot** menu for the past 14 days.
-- **Stronger Data & Calendar Reliability:** Concurrent saves merge safely instead of overwriting, legacy data migrations clean up only after saving succeeds, and restoring a backup preserves Calendar events for archived sessions.
-- **Smarter Widget Controls & Smoother Performance:** Desktop widget and Live Activity buttons carry session context to avoid stale-state toggles, while per-second timer refreshes cache daily and weekly stats.
-- **Richer Quick Notes Markdown Preview:** Preview now renders all six heading levels (`#`–`######`), GitHub-style pipe tables with column alignment, merged multi-line blockquotes, GitHub Callouts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), nested list indentation, and styled inline code.
-- **Cleaner Spotlight & Shortcuts Actions:** Internal Widget and Live Activity button intents are now hidden from system indexing, leaving only the 8 user-facing Focus Desk actions without duplicates.
+- **Clock Tick & Countdown Sync Fix:** Aligned the **Clock tick** ambient soundscape and the main timer display to exact whole-second countdown boundaries (`1 (tick) → (tock) → 2 (tick)`), eliminating drift after cold starts, pauses, or `+5m` extensions.
+- **In-Round Flow Upgrade (`TimerCard`):** View and tick off a linked task's subtasks right from a compact `Next: <step> · 1/3` pill, add or edit your note for the just-finished focus round during the break, and click the duration label when idle to pick a one-off round length (`15` / `25` / `45` / `60` min) without changing Preferences.
+- **Quick Notes ↔ Task Board Bridge:** Copy your Quick Notes as Markdown, or send unchecked `- [ ]` checklist items directly to **My tasks** (`→ Task` per line or **Send N to tasks**) with automatic natural-language parsing and Undo.
+- **History & Archive Continuity:** Yearly archived sessions (`archives/sessions-YYYY.json`) now lazy-load into Weekly history charts and AI summaries, alongside a new Mon–Sun daily focus bar chart, 7-day paging in **Today's Activity**, and cross-archive session note search.
+- **Calendar Sync Loop Closure:** Backfill the past 7 days of focus sessions to Apple Calendar from Preferences, click any open calendar window in the timer's schedule popover to start a `Focus Nm` round sized to that gap, and jump into **Today's tasks** right below remaining events.
+- **Floating Mini-Timer (`⇧⌘M`):** Pop out a compact `280pt` always-on-top mini timer window (`pip.enter` or `⇧⌘M`) with countdown, linked task, play/pause, reset, `+5m`, and skip break.
+- **AppIntents & Keyboard Polish:** Start focus on a named task, extend the active round, or append to Quick Notes via Siri & Shortcuts (`10` total actions); jump straight to AI Quick Add with `⇧⌘N`; and duplicate tasks from the card right-click menu.
+- **Recurring Tasks & Weekly Routines:** Set **Repeat** (`Daily`, `Weekdays`, `Weekly`) on tasks and **Repeat every week** on weekly intentions—completing a recurring task or rolling over on Monday spawns the next occurrence automatically while keeping today's completed count intact.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -33,7 +36,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 - **Task-aware rounds.** Link a round to a task, add an optional note for it, and see round progress (such as `1/3`) on the timer card.
 - **Gentle cues.** A soft three-tone completion bell when a round ends, plus an optional **1-minute wind-down cue** (a single soft note, on by default) with a "Wrapping up" indicator on the card. You can also turn on a quiet, silent notification banner at the end of each round.
 - **Menu bar quick controls.** While a round is running or paused, Focus Desk shows a macOS **Live Activity** in the menu bar with a live countdown. Click it for a popover with Pause/Continue, Skip (during breaks), End and reset, today's focus total, Open Focus Desk, and Quit. If Live Activities are switched off in macOS, the timer simply keeps running in the app.
-- **Desktop widget.** Small and Medium widgets show today's focus minutes and sessions, with a weekly bar chart on Medium, and let you start, pause, or continue a round (and skip a break on Medium).
+- **Desktop widget & Live Activity.** Small and Medium widgets show today's focus minutes and sessions, with a weekly bar chart on Medium, and let you start, pause, or continue a round (and skip a break on Medium). Controls carry session context to avoid stale-state toggles, and per-second refreshes cache daily and weekly stats.
 - **Keeps running in the background.** `⌘W` hides the window; the timer, bells, and soundscape continue until you quit with `⌘Q`.
 
 ### Offline Ambient Soundscapes
@@ -87,7 +90,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 ### Quick Notes
 
 - **Auto-growing ruled-paper editor** with native macOS IME support, automatic local saving as you type ("Saved on this computer"), a live character counter, and smooth vertical expansion up to 20,000 characters.
-- **Markdown preview.** Flip between **Edit** and **Preview** to see headings (`#`–`######`), tables, callouts, bullet and numbered lists, quotes, code blocks, dividers, and inline formatting rendered in full. Task lists (`- [ ]`) can be ticked right in Preview.
+- **Markdown preview.** Flip between **Edit** and **Preview** to see all six heading levels (`#`–`######`), GitHub-style pipe tables with column alignment, merged multi-line blockquotes, GitHub Callouts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), nested list indentation, code blocks, dividers, and styled inline code rendered in full. Task lists (`- [ ]`) can be ticked right in Preview.
 
 ### Native Experience & Appearance
 
@@ -95,8 +98,8 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 - **Five built-in themes:** Classic, Slate, Mineral, Rose, and Lavender. Each follows macOS **Light and Dark** appearance automatically, and previews instantly in Preferences.
 - **High Contrast support.** Turn on Increase Contrast in System Settings and the palette adapts. Reduce Motion and Reduce Transparency are respected too.
 - **Accessibility.** VoiceOver labels across the timer, board, charts, and forms, with keyboard-friendly controls.
-- **Siri and Shortcuts.** Start focus, pause or resume, skip a break, end a round, hear today's summary, and add, list, or complete tasks.
-- **Backup and restore.** Export your whole desk—including subtasks, estimated rounds, custom categories and colors, pinned column order, theme/language/soundscape preferences, and calendar sync settings—to a backward-compatible JSON file (`⇧⌘E`) and restore it later (`⌘O`). Restoring merges with your current desk and saves a safety copy first.
+- **Siri and Shortcuts.** Ten clean user-facing actions—start focus (with an optional task title), extend an active round, pause or resume, skip a break, end a round, hear today's summary, append to Quick Notes, and add, list, or complete tasks—with internal widget intents hidden from system indexing.
+- **Backup, restore, and daily snapshots.** Export your whole desk—including yearly archived focus sessions, subtasks, estimated rounds, custom categories and colors, pinned column order, theme/language/soundscape preferences, and calendar sync settings—to a backward-compatible JSON file (`⇧⌘E`) and restore backups up to 25 MB (`⌘O`). Restoring merges with your current desk, preserves Calendar events for archived sessions, and saves a disk-backed safety copy (`backups/`) first; **Preferences → Tasks & Data** also offers **Restore daily snapshot** for the past 14 days, and concurrent saves merge safely instead of overwriting.
 - **Welcome Tour.** A 9-page interactive tour (starting with language selection) appears on first launch and can be replayed from the app menu or the footer.
 
 #### Keyboard shortcuts
@@ -108,8 +111,9 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 | End and reset round | `⌘R` |
 | Switch to Focus / Short break / Long break | `⌘⌥1` / `⌘⌥2` / `⌘⌥3` |
 | Choose a task for the round | `⌘F` |
-| New task | `⌘N` |
+| New task / AI Quick Add | `⌘N` / `⇧⌘N` |
 | Search tasks | `⇧⌘F` |
+| Floating Mini Timer | `⇧⌘M` |
 | Overview / My tasks / Weekly history / Quick notes | `⌘1` / `⌘2` / `⌘3` / `⌘4` |
 | Today's Activity | `⇧⌘A` |
 | Preferences | `⌘,` |
@@ -129,7 +133,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.6.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.7.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -177,4 +181,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.6), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.7), and what you were doing. Please leave out any personal data.
