@@ -4,15 +4,19 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.5 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.4.6 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.5
+## 🆕 What's New in v1.4.6
 
+- **Restore from Daily Snapshots & Complete Archive Backups:** Exported JSON backups now include yearly archived focus sessions, the import limit has been raised from 1 MB to 25 MB, pre-restore safety copies are saved directly to disk (`backups/`), and **Preferences → Tasks & Data** adds a **Restore daily snapshot** menu for the past 14 days.
+- **Stronger Data & Calendar Reliability:** Concurrent saves merge safely instead of overwriting, legacy data migrations clean up only after saving succeeds, and restoring a backup preserves Calendar events for archived sessions.
+- **Smarter Widget Controls & Smoother Performance:** Desktop widget and Live Activity buttons carry session context to avoid stale-state toggles, while per-second timer refreshes cache daily and weekly stats.
 - **Richer Quick Notes Markdown Preview:** Preview now renders all six heading levels (`#`–`######`), GitHub-style pipe tables with column alignment, merged multi-line blockquotes, GitHub Callouts (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`), nested list indentation, and styled inline code.
+- **Cleaner Spotlight & Shortcuts Actions:** Internal Widget and Live Activity button intents are now hidden from system indexing, leaving only the 8 user-facing Focus Desk actions without duplicates.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -125,7 +129,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.5.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.6.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -173,4 +177,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.5), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.6), and what you were doing. Please leave out any personal data.
