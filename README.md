@@ -4,17 +4,17 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.4.8 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.5.0 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.4.8
+## 🆕 What's New in v1.5.0
 
-- **Floating Mini-Timer Polish (`⇧⌘M`):** Rebuilt the floating mini-timer on a borderless, transparent `NSPanel` (`MiniTimerPanel`) with a native macOS traffic-light close button, edge-to-edge card background, tight vertical padding, zero focus ring, `⌘W` close, and reliable `pip.enter` triggering via SwiftUI `EnvironmentValues`.
-- **Desktop Widget & Live Activity Clock Sync:** Preserved sub-second `deadline` precision in `widget-state.json` (`.secondsSince1970` with `.iso8601` fallback) so Desktop Widgets and macOS Live Activities stay synchronized without up-to-1s truncation drift.
-- **Rolling 7-Day Daily Focus Chart:** Updated the current-week **Daily focus** bar chart in Weekly history to display a rolling **Last 7 days** window (matching **Category balance**), while archived weeks continue to show their full Monday–Sunday breakdown.
+- **Collapsible Sidebar & macOS Split View (`⌘\`):** Lowered the minimum window size to `620×560` so Focus Desk runs smoothly in 1:1 macOS Split View. Added a traffic-light-aligned sidebar collapse toggle (`⌘\`), automatic overlay drawer below `860pt`, and a progressive Gaussian blur top chrome bar (`42pt`) when scrolled.
+- **Adaptive Multi-Tier Layouts:** Added hysteresis-stabilized responsive tiers (`.compact`, `.medium`, `.wide`) using `AnyLayout` to preserve editor Undo stacks and focus state—keeping Timer + Weekly Plan side-by-side in 1:1 Split View (`≥ 680pt`), switching Stats to a 2×2 grid, collapsing the Kanban board into a compact status switcher (`To do` / `In progress` / `Done` with counts), keeping the compact tasks toolbar on one row, and adapting History charts and Quick Notes cleanly.
+- **Kanban & Mini-Timer Polish:** Short Kanban columns now hug their content instead of stretching with trailing whitespace, and the floating Mini-Timer (`⇧⌘M`) can be dragged from anywhere on the card via `WindowDragGesture`.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -111,6 +111,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 | New task / AI Quick Add | `⌘N` / `⇧⌘N` |
 | Search tasks | `⇧⌘F` |
 | Floating Mini Timer | `⇧⌘M` |
+| Toggle sidebar | `⌘\` |
 | Overview / My tasks / Weekly history / Quick notes | `⌘1` / `⌘2` / `⌘3` / `⌘4` |
 | Today's Activity | `⇧⌘A` |
 | Preferences | `⌘,` |
@@ -130,7 +131,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.4.8.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.0.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -178,4 +179,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.4.8), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.0), and what you were doing. Please leave out any personal data.
