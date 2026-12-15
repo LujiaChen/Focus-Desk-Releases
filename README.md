@@ -4,17 +4,17 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.5.0 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.5.1 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.5.0
+## 🆕 What's New in v1.5.1
 
-- **Collapsible Sidebar & macOS Split View (`⌘\`):** Lowered the minimum window size to `620×560` so Focus Desk runs smoothly in 1:1 macOS Split View. Added a traffic-light-aligned sidebar collapse toggle (`⌘\`), automatic overlay drawer below `860pt`, and a progressive Gaussian blur top chrome bar (`42pt`) when scrolled.
-- **Adaptive Multi-Tier Layouts:** Added hysteresis-stabilized responsive tiers (`.compact`, `.medium`, `.wide`) using `AnyLayout` to preserve editor Undo stacks and focus state—keeping Timer + Weekly Plan side-by-side in 1:1 Split View (`≥ 680pt`), switching Stats to a 2×2 grid, collapsing the Kanban board into a compact status switcher (`To do` / `In progress` / `Done` with counts), keeping the compact tasks toolbar on one row, and adapting History charts and Quick Notes cleanly.
-- **Kanban & Mini-Timer Polish:** Short Kanban columns now hug their content instead of stretching with trailing whitespace, and the floating Mini-Timer (`⇧⌘M`) can be dragged from anywhere on the card via `WindowDragGesture`.
+- **Default Task Category & Live Activity `+5m`:** Choose your preferred default category for new tasks in **Preferences → Tasks & Data**, and extend an active focus round by `+5m` directly from the menu bar **Live Activity** popover.
+- **Smoother Resize & Layout Polish:** Eliminated window-resize frame drops and black tile glitches, kept the 3-column Kanban board expanded down to `220pt` comfortable card width (`774pt` board width) before collapsing, restored proportional multi-layer gradients on Preferences theme swatches and compact cards, removed the subtask popover blue focus ring, and prevented Quick Notes bottom toolbar buttons from wrapping.
+- **More Grounded On-Device AI Reflections:** Separated worked-on vs. untouched open tasks in daily reflections and prevented empty days or Apple Calendar events from being miscounted as focus rounds.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -131,7 +131,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.0.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.1.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -179,4 +179,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.0), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.1), and what you were doing. Please leave out any personal data.
