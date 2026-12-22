@@ -4,17 +4,17 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.5.1 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.5.2 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.5.1
+## 🆕 What's New in v1.5.2
 
-- **Default Task Category & Live Activity `+5m`:** Choose your preferred default category for new tasks in **Preferences → Tasks & Data**, and extend an active focus round by `+5m` directly from the menu bar **Live Activity** popover.
-- **Smoother Resize & Layout Polish:** Eliminated window-resize frame drops and black tile glitches, kept the 3-column Kanban board expanded down to `220pt` comfortable card width (`774pt` board width) before collapsing, restored proportional multi-layer gradients on Preferences theme swatches and compact cards, removed the subtask popover blue focus ring, and prevented Quick Notes bottom toolbar buttons from wrapping.
-- **More Grounded On-Device AI Reflections:** Separated worked-on vs. untouched open tasks in daily reflections and prevented empty days or Apple Calendar events from being miscounted as focus rounds.
+- **Data Safety & Recurrence Fixes:** Fixed weekly-repeating intentions collapsing after 6 rollovers (and repairs already-nested IDs), ensured recurring tasks spawn the next occurrence once from either the edit form or the board, kept late weekly completions on their original weekday, and guarded against small clock/time-zone rollbacks. Yearly session archives now keep `.bak` safety copies and set damaged files aside instead of overwriting them, restore stops if its safety snapshot fails (and warns in the Restore sheet), malformed numeric values no longer crash on launch, and archived records older than 6 months are clearly read-only.
+- **Timer & Ambient Audio Reliability:** Moved ambient sound synthesis and playback onto a dedicated background queue with local `.caf` loop caching to eliminate UI freezes. Resetting, switching modes, or skipping a break now reliably stops ambient sound, and editing timer lengths in Preferences while a round is running or paused applies starting with the next round instead of ending the current one.
+- **UI, Contrast & Layout Polish:** Replaced the oversized native date popover in the task form with a custom `10pt`-radius calendar picker, prevented Quick Notes `Edit`/`Preview` and footer controls from wrapping awkwardly at narrow widths, aligned Kanban column card margins symmetrically (`14pt`), tightened widget/theme/high-contrast colors, removed stray blue focus rings, unified toast duration to `3.0s`, and improved subtask comma splitting.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -30,7 +30,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 - **Room to adapt.** Pause and continue, end and reset a round, skip a break, or tap **+5m** to extend a focus round (up to 180 minutes per round).
 - **Task-aware rounds.** Link a round to a task, add an optional note for it, and see round progress (such as `1/3`) on the timer card.
 - **Gentle cues.** A soft three-tone completion bell when a round ends, plus an optional **1-minute wind-down cue** (a single soft note, on by default) with a "Wrapping up" indicator on the card. You can also turn on a quiet, silent notification banner at the end of each round.
-- **Menu bar quick controls.** While a round is running or paused, Focus Desk shows a macOS **Live Activity** in the menu bar with a live countdown. Click it for a popover with Pause/Continue, Skip (during breaks), End and reset, today's focus total, Open Focus Desk, and Quit. If Live Activities are switched off in macOS, the timer simply keeps running in the app.
+- **Menu bar quick controls.** While a round is running or paused, Focus Desk shows a macOS **Live Activity** in the menu bar with a live countdown. Click it for a popover with Pause/Continue, `+5m` extend (during focus), Skip (during breaks), End and reset, today's focus total, Open Focus Desk, and Quit. If Live Activities are switched off in macOS, the timer simply keeps running in the app.
 - **Desktop widget & Live Activity.** Small and Medium widgets show today's focus minutes and sessions, with a weekly bar chart on Medium, and let you start, pause, or continue a round (and skip a break on Medium). Controls carry session context to avoid stale-state toggles, and per-second refreshes cache daily and weekly stats.
 - **Floating Mini-Timer (`⇧⌘M`).** Pop out a compact `280pt` always-on-top mini timer window from the timer card or with `⇧⌘M` to keep your countdown, linked task, play/pause, reset, `+5m`, and skip break visible while the main window is hidden.
 - **Keeps running in the background.** `⌘W` hides the window; the timer, bells, and soundscape continue until you quit with `⌘Q`.
@@ -38,7 +38,7 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 ### Offline Ambient Soundscapes
 
 - **Four soundscapes:** Clock tick, Soft rain, Brown noise, and Soft white noise (or Off, the default).
-- **Synthesized by the app itself.** No audio files, no downloads, no streaming. It works completely offline.
+- **Synthesized by the app itself.** No audio files, no downloads, no streaming. It works completely offline, runs on a dedicated background audio queue so playback and Pause never block the UI, and caches rendered loops locally in `~/Library/Caches/FocusDesk/AmbientAudio/` for instant replay with near-zero CPU usage.
 - **Made for focus.** Sound plays while a Focus round is running and stops when you pause or take a break.
 - **Its own volume.** An independent slider (10% to 100%, default 60%), separate from the bells. Use the speaker button on the timer card, or preview sounds in Preferences.
 
@@ -131,7 +131,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.1.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.2.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -179,4 +179,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.1), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.2), and what you were doing. Please leave out any personal data.
