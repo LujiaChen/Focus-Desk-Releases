@@ -4,17 +4,22 @@
 
 Focus Desk Swift (shown in the app as **Focus Desk**) puts a focus timer, a weekly plan, a Kanban task board, calendar-aware reflections, and quick notes in one calm window. There is no sign-up, no subscription, and no server. Your tasks, notes, and focus history live on your device.
 
-**Latest release:** v1.5.2 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
+**Latest release:** v1.6.0 &nbsp;·&nbsp; Apple Silicon &nbsp;·&nbsp; macOS 27.3 or later &nbsp;→&nbsp; [Download from Releases](https://github.com/LujiaChen/Focus-Desk-Releases/releases/latest)
 
 This repository distributes pre-built installers only. Focus Desk Swift is not open source.
 
 ---
 
-## 🆕 What's New in v1.5.2
+## 🆕 What's New in v1.6.0
 
-- **Data Safety & Recurrence Fixes:** Fixed weekly-repeating intentions collapsing after 6 rollovers (and repairs already-nested IDs), ensured recurring tasks spawn the next occurrence once from either the edit form or the board, kept late weekly completions on their original weekday, and guarded against small clock/time-zone rollbacks. Yearly session archives now keep `.bak` safety copies and set damaged files aside instead of overwriting them, restore stops if its safety snapshot fails (and warns in the Restore sheet), malformed numeric values no longer crash on launch, and archived records older than 6 months are clearly read-only.
-- **Timer & Ambient Audio Reliability:** Moved ambient sound synthesis and playback onto a dedicated background queue with local `.caf` loop caching to eliminate UI freezes. Resetting, switching modes, or skipping a break now reliably stops ambient sound, and editing timer lengths in Preferences while a round is running or paused applies starting with the next round instead of ending the current one.
-- **UI, Contrast & Layout Polish:** Replaced the oversized native date popover in the task form with a custom `10pt`-radius calendar picker, prevented Quick Notes `Edit`/`Preview` and footer controls from wrapping awkwardly at narrow widths, aligned Kanban column card margins symmetrically (`14pt`), tightened widget/theme/high-contrast colors, removed stray blue focus rings, unified toast duration to `3.0s`, and improved subtask comma splitting.
+- **Catch a thought (`⇧⌘J`):** park a distraction during a focus round, then turn it into a task, add it to Quick Notes, or discard it.
+- **Close the day (`⇧⌘D`):** review what is still open and move it to tomorrow, set it aside, or drop it with Undo.
+- **Recently Deleted:** restore deleted tasks and intentions for up to 90 days.
+- **Honest estimates:** the task form shows how many rounds your finished tasks in that category really took.
+- **Welcome back:** after 5 minutes away during a focus round, choose whether to keep or remove that time.
+- **Data safety:** **Start fresh** and **Restore** now save correctly after a damaged desk file, and data written by a newer version is no longer dropped on save.
+
+> Versions 1.5.2 and earlier discard parked thoughts if they save your desk.
 
 > Looking for earlier changes? See all past versions on the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases).
 
@@ -60,6 +65,14 @@ This repository distributes pre-built installers only. Focus Desk Swift is not o
 - **Search and filtering.** Search instantly (`⇧⌘F`), switch between **All / Today / This week**, and filter by category. Each column shows three cards at a glance and scrolls for the rest.
 - **Right-click shortcuts.** Focus on a task, add or remove it from this week, change priority, plan it for today or tomorrow, or delete it. Deletions can be undone.
 - **Tidy by default.** Completed tasks older than 30 days are cleaned up automatically. You can turn this off in Preferences → Tasks & Data.
+
+### Capture, Review & Recovery
+
+- **Catch a thought (`⇧⌘J`).** While a focus round is running or paused, park a distraction without leaving the timer. Between rounds, turn it into a task, add it to Quick Notes, or discard it.
+- **Close the day (`⇧⌘D`).** Go through what you started, planned for today, or had due: move each item to tomorrow, set it aside, or drop it. Before 04:00 it closes the previous day.
+- **Welcome back.** If you're away for 5 minutes or more during a focus round, choose afterwards whether to keep that time. Video and calls count as being there, nothing is removed unless you say so, and you can turn this off in Preferences.
+- **Honest estimates.** Once you've finished five tasks in a category, the task form shows how many rounds they typically took.
+- **Recently Deleted.** Bring back deleted tasks and intentions for up to 90 days.
 
 ### AI Quick Add & Reflections
 
@@ -114,6 +127,8 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 | Toggle sidebar | `⌘\` |
 | Overview / My tasks / Weekly history / Quick notes | `⌘1` / `⌘2` / `⌘3` / `⌘4` |
 | Today's Activity | `⇧⌘A` |
+| Catch a thought | `⇧⌘J` |
+| Close the day | `⇧⌘D` |
 | Preferences | `⌘,` |
 | Export desk / Restore backup | `⇧⌘E` / `⌘O` |
 | Hide window (timer keeps running) | `⌘W` |
@@ -131,7 +146,7 @@ Off by default. Turn it on under Preferences → Calendar. The two options are i
 
 **Install**
 
-1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.5.2.dmg`** from the latest release's Assets.
+1. Open the [Releases page](https://github.com/LujiaChen/Focus-Desk-Releases/releases) and download **`Focus-Desk-Swift-1.6.0.dmg`** from the latest release's Assets.
 2. Open the downloaded `.dmg`.
 3. Drag **Focus Desk Swift.app** into the **Applications** folder.
 4. Eject the disk image, then follow the First Launch Guide below the first time you open the app.
@@ -179,4 +194,4 @@ Your work is yours.
 - **Permissions only when you ask.** Calendar access and notifications are requested only when you turn those features on in Preferences.
 - **One thing to know about Calendar.** If you turn on calendar logging, events are written to a `Focus Desk` calendar in Apple Calendar. Focus Desk creates it in an online calendar account such as iCloud when you have one, so Apple Calendar may sync it like any other calendar in that account. That sync is handled by Apple, not by Focus Desk. Leave the option off (the default) to keep even that on this Mac.
 
-**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.5.2), and what you were doing. Please leave out any personal data.
+**Feedback.** Found a bug or have an idea? Please [open an issue](https://github.com/LujiaChen/Focus-Desk-Releases/issues). It helps to include your macOS version, the app version (1.6.0), and what you were doing. Please leave out any personal data.
